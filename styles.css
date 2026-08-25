@@ -1,0 +1,148 @@
+﻿:root {
+    --ink: #090b19;
+    --panel: #171a36;
+    --purple: #8d5bff;
+    --pink: #ff5c9b;
+    --aqua: #37e8e2;
+    --gold: #ffd65a;
+    --white: #f8f7ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    align-items: center;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(141, 91, 255, .35), transparent 28%),
+        radial-gradient(circle at 85% 75%, rgba(55, 232, 226, .22), transparent 27%),
+        linear-gradient(135deg, #090b19 0%, #151330 52%, #080b1b 100%);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 3.5rem 1.25rem 1.8rem;
+    position: relative;
+    text-align: center;
+}
+
+body::before,
+body::after {
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 50%;
+    content: '';
+    height: 420px;
+    pointer-events: none;
+    position: fixed;
+    width: 420px;
+    z-index: -1;
+}
+
+body::before { left: -230px; top: -150px; }
+body::after { bottom: -260px; right: -180px; }
+
+h1 {
+    color: var(--white);
+    font-family: 'Rubik Vinyl', cursive;
+    font-size: clamp(3.7rem, 9vw, 7.6rem);
+    letter-spacing: .02em;
+    line-height: 1;
+    margin: 0 0 3.2rem;
+    text-shadow: 0 4px 0 var(--purple), 0 0 28px rgba(255, 92, 155, .35);
+}
+
+.head { display: none; }
+
+.set {
+    background: rgba(23, 26, 54, .68);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 30px;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    justify-content: center;
+    max-width: 900px;
+    padding: 2rem;
+}
+
+button {
+    background-blend-mode: luminosity;
+    background-color: rgba(8, 11, 25, .18);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border: 3px solid rgba(255, 255, 255, .35);
+    border-radius: 22px;
+    box-shadow: 0 10px 0 rgba(0, 0, 0, .32), 0 16px 24px rgba(0, 0, 0, .24);
+    color: var(--white);
+    cursor: pointer;
+    font-family: 'Creepster', cursive;
+    font-size: 3.6rem;
+    font-weight: 900;
+    height: 132px;
+    line-height: 1;
+    outline: none;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    text-shadow: 0 3px 0 rgba(9, 11, 25, .9), 0 0 12px var(--aqua);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, filter .15s ease;
+    width: 132px;
+}
+
+button::after {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .45), transparent 34%);
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+button:hover {
+    border-color: var(--gold);
+    box-shadow: 0 7px 0 rgba(0, 0, 0, .32), 0 17px 30px rgba(55, 232, 226, .26);
+    filter: saturate(1.18);
+    transform: translateY(3px) rotate(-1deg);
+}
+
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+.pressed {
+    border-color: var(--pink);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .35), 0 0 28px rgba(255, 92, 155, .85);
+    filter: brightness(1.25) saturate(1.35);
+    opacity: 1;
+    transform: translateY(8px) scale(.96);
+}
+
+.w { background-image: url("images/tom1.png"); }
+.a { background-image: url("images/tom2.png"); }
+.s { background-image: url("images/tom3.png"); }
+.d { background-image: url("images/tom4.png"); }
+.j { background-image: url("images/snare.png"); }
+.k { background-image: url("images/crash.png"); }
+.l { background-image: url("images/kick.png"); }
+
+footer {
+    color: rgba(248, 247, 255, .82);
+    font-family: 'Henny Penny', cursive;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: .04em;
+    margin-top: 3rem;
+    text-shadow: 0 0 16px rgba(255, 214, 90, .42);
+}
+
+@media (max-width: 600px) {
+    body { padding-top: 2.3rem; }
+    h1 { margin-bottom: 2.1rem; }
+    .set { border-radius: 22px; gap: .8rem; padding: 1.1rem; }
+    button { border-radius: 17px; font-size: 2.65rem; height: 92px; width: 92px; }
+    footer { margin-top: 2.1rem; }
+}
+
+@media (max-width: 370px) {
+    button { height: 78px; width: 78px; }
+}
